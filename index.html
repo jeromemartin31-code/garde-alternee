@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Garde alternée - Dépenses & Planning</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garde alternée">
+<meta name="theme-color" content="#2563eb">
+<style>
+  :root {
+    --primary: #2563eb;
+    --solene: #db2777;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .title-row svg { flex-shrink: 0; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  h3 { font-size: 1rem; margin: 0 0 10px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .tab-btn.active { background: var(--text); color: white; border-color: var(--text); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .solde { text-align: center; padding: 24px; }
+  .solde .amount { font-size: 2rem; font-weight: 700; }
+  .solde .label { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .row2 { display: flex; gap: 10px; }
+  .row2 > div { flex: 1; }
+
+  .type-toggle { display: flex; gap: 8px; margin: 10px 0 4px; }
+  .type-toggle button {
+    flex: 1; padding: 10px; border: 1px solid var(--border);
+    background: var(--card); border-radius: 6px; cursor: pointer; font-weight: 600;
+  }
+  .type-toggle button.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  .form-header { display: flex; justify-content: space-between; align-items: center; }
+  .editing-badge { font-size: 0.8rem; font-weight: 600; color: var(--primary); display: none; }
+  .editing-badge.visible { display: inline; }
+  .cancel-edit {
+    background: none; border: none; color: var(--muted); font-size: 0.8rem;
+    cursor: pointer; display: none; text-decoration: underline;
+  }
+  .cancel-edit.visible { display: inline; }
+
+  button.submit {
+    width: 100%; margin-top: 16px; padding: 12px; background: var(--primary);
+    color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer;
+  }
+  button.submit:disabled { opacity: 0.6; }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+  .tag.depense { background: #fef3c7; color: #92400e; }
+  .tag.virement { background: #dbeafe; color: #1e40af; }
+
+  .actions { white-space: nowrap; text-align: right; }
+  .icon-btn { background: none; border: none; cursor: pointer; padding: 4px; border-radius: 4px; color: var(--muted); }
+  .icon-btn:hover { background: var(--bg); }
+  .icon-btn.delete:hover { color: var(--red); }
+  .icon-btn.edit:hover { color: var(--primary); }
+
+  #status { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 10px; }
+  .hidden { display: none; }
+
+  /* Planning */
+  .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .calendar-header button { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 1rem; }
+  #monthLabel { font-weight: 600; text-transform: capitalize; }
+
+  .calendar-grid { display: grid; grid-template-columns: auto repeat(7, 1fr); gap: 4px; }
+  .cal-dow { text-align: center; font-size: 0.75rem; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
+  .cal-weeknum { display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--muted); font-weight: 600; padding: 0 4px; }
+  .cal-cell {
+    aspect-ratio: 1; border-radius: 6px; display: flex; align-items: flex-start;
+    justify-content: flex-end; padding: 4px; font-size: 0.75rem; font-weight: 600;
+  }
+  .cal-cell.empty { background: none; }
+  .cal-cell.unset { background: var(--bg); color: var(--muted); font-weight: 400; }
+  .cal-cell.jerome { background: #dbeafe; color: #1e40af; }
+  .cal-cell.solene { background: #fce7f3; color: #9d174d; }
+
+  .legend { display: flex; gap: 16px; margin-top: 14px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
+  .legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .dot.jerome { background: #2563eb; }
+  .dot.solene { background: var(--solene); }
+  .dot.exception { background: none; box-shadow: inset 0 0 0 2px var(--text); }
+
+  #settingsPanel { margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="title-row">
+  <svg id="iconEuro" width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="11" stroke="#2563eb" stroke-width="1.6"/>
+    <path d="M15.5 8.3C14.7 7.5 13.6 7 12.3 7c-2.5 0-4.5 2.2-4.5 5s2 5 4.5 5c1.3 0 2.4-.5 3.2-1.3" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M7 10.3h5.5M7 13.3h5.5" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  <svg id="iconCalendar" class="hidden" width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="3" y="4.5" width="18" height="16" rx="2.2" stroke="#2563eb" stroke-width="1.6"/>
+    <path d="M3 9.3h18" stroke="#2563eb" stroke-width="1.6"/>
+    <path d="M8 2.5v4M16 2.5v4" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="6.3" y="12" width="3" height="3" rx="0.6" fill="#2563eb"/>
+    <rect x="10.5" y="12" width="3" height="3" rx="0.6" fill="#2563eb"/>
+  </svg>
+  <h1>Garde alternée</h1>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="depenses">Dépenses</button>
+  <button class="tab-btn" data-tab="planning">Planning</button>
+</div>
+
+<!-- ===================== ONGLET DÉPENSES ===================== -->
+<div id="tab-depenses">
+
+  <div class="card solde">
+    <div class="amount" id="soldeAmount">—</div>
+    <div class="label" id="soldeLabel">Chargement du solde...</div>
+  </div>
+
+  <div class="card">
+    <div class="form-header">
+      <span class="editing-badge" id="editingBadge">Modification en cours</span>
+      <button type="button" class="cancel-edit" id="cancelEditBtn">Annuler</button>
+    </div>
+
+    <div class="type-toggle">
+      <button type="button" id="btnDepense" class="active">Dépense</button>
+      <button type="button" id="btnVirement">Virement</button>
+    </div>
+
+    <div id="fieldsDepense">
+      <label>Description</label>
+      <input type="text" id="description" placeholder="Ex : Chaussures, cantine...">
+
+      <label>Catégorie</label>
+      <select id="categorie">
+        <option>Santé</option>
+        <option>Scolaire</option>
+        <option>Loisirs</option>
+        <option>Vêtements</option>
+        <option>Autre</option>
+      </select>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label>Montant (€)</label>
+        <input type="number" id="montant" step="0.01" min="0" placeholder="0.00">
+      </div>
+      <div>
+        <label id="parentLabel">Payé par</label>
+        <select id="parent">
+          <option value="A">Jérôme</option>
+          <option value="B">Solène</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Date</label>
+    <input type="date" id="date">
+
+    <button class="submit" id="submitBtn">Ajouter</button>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th>Date</th><th>Type</th><th>Détail</th><th>Parent</th><th style="text-align:right">Montant</th><th></th></tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table></div>
+  </div>
+
+</div>
+
+<!-- ===================== ONGLET PLANNING ===================== -->
+<div id="tab-planning" class="hidden">
+
+  <div class="card">
+    <div class="calendar-header">
+      <button id="prevMonth">‹</button>
+      <div id="monthLabel">—</div>
+      <button id="nextMonth">›</button>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    <div class="legend">
+      <span><span class="dot jerome"></span>Jérôme</span>
+      <span><span class="dot solene"></span>Solène</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-header">
+      <h3 style="margin:0">Enregistrer une période</h3>
+      <button type="button" class="cancel-edit" id="cancelExcEditBtn">Annuler</button>
+    </div>
+    <div class="row2">
+      <div><label>Du</label><input type="date" id="excStart"></div>
+      <div><label>Au</label><input type="date" id="excEnd"></div>
+    </div>
+    <label>Chez</label>
+    <select id="excParent">
+      <option value="A">Jérôme</option>
+      <option value="B">Solène</option>
+    </select>
+    <label>Libellé</label>
+    <input type="text" id="excLabel" placeholder="Ex : Vacances d'été">
+    <label>Commentaire</label>
+    <textarea id="excComment" rows="2" placeholder="Optionnel" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; font-size:1rem; font-family:inherit; resize:vertical;"></textarea>
+    <button class="submit" id="excSubmitBtn">Enregistrer la période</button>
+  </div>
+
+  <div class="card">
+    <h3>Périodes enregistrées</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Du</th><th>Au</th><th>Chez</th><th>Libellé</th><th>Commentaire</th><th></th></tr></thead>
+      <tbody id="exceptionsBody"></tbody>
+    </table></div>
+  </div>
+
+</div>
+
+
+<div id="status"></div>
+
+<script>
+// ⚠️ URL de votre déploiement Apps Script (voir Code.gs)
+const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyj1sPLvVK9odwbZIWaTpRhUMZAD6DUQm1gwP8crmbpFcUprtzN7akPqa66DEljn19J/exec";
+
+let currentType = "Depense";
+let movements = [];
+let exceptions = [];
+let config = { semaineImpaireParent: "A" };
+let editingId = null;
+let editingExceptionId = null;
+let currentMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+document.getElementById("date").valueAsDate = new Date();
+
+// ---------- Onglets ----------
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-depenses").classList.toggle("hidden", btn.dataset.tab !== "depenses");
+    document.getElementById("tab-planning").classList.toggle("hidden", btn.dataset.tab !== "planning");
+    document.getElementById("iconEuro").classList.toggle("hidden", btn.dataset.tab !== "depenses");
+    document.getElementById("iconCalendar").classList.toggle("hidden", btn.dataset.tab !== "planning");
+  });
+});
+
+// ---------- Chargement général ----------
+async function loadAll() {
+  setStatus("Chargement...");
+  try {
+    const res = await fetch(WEBAPP_URL);
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || "Erreur inconnue");
+    movements = json.mouvements;
+    exceptions = json.exceptions;
+    config = json.config;
+
+    renderHistory();
+    renderSolde();
+    renderExceptions();
+    renderCalendar();
+    setStatus("");
+  } catch (err) {
+    setStatus("Erreur de chargement : " + err.message);
+  }
+}
+
+async function callApi(payload) {
+  const res = await fetch(WEBAPP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload)
+  });
+  const json = await res.json();
+  if (!json.ok) throw new Error(json.error || "Erreur inconnue");
+  return json;
+}
+
+// ===================== DÉPENSES =====================
+
+document.getElementById("btnDepense").addEventListener("click", () => setType("Depense"));
+document.getElementById("btnVirement").addEventListener("click", () => setType("Virement"));
+document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+function setType(type) {
+  currentType = type;
+  document.getElementById("btnDepense").classList.toggle("active", type === "Depense");
+  document.getElementById("btnVirement").classList.toggle("active", type === "Virement");
+  document.getElementById("fieldsDepense").classList.toggle("hidden", type === "Virement");
+  document.getElementById("parentLabel").textContent = type === "Depense" ? "Payé par" : "Envoyé par";
+}
+
+function renderHistory() {
+  const body = document.getElementById("historyBody");
+  body.innerHTML = "";
+  const sorted = [...movements].sort((a, b) => new Date(b.Date) - new Date(a.Date));
+  sorted.forEach(m => {
+    const tr = document.createElement("tr");
+    const detail = m.Type === "Depense" ? (m.Description || m.Categorie || "-") : "Rééquilibrage";
+    tr.innerHTML = `
+      <td>${formatDate(m.Date)}</td>
+      <td><span class="tag ${m.Type === "Depense" ? "depense" : "virement"}">${m.Type === "Depense" ? "Dépense" : "Virement"}</span></td>
+      <td>${detail}</td>
+      <td>${m.Parent === "A" ? "Jérôme" : "Solène"}</td>
+      <td style="text-align:right">${Number(m.Montant).toFixed(2)} €</td>
+      <td class="actions">
+        <button class="icon-btn edit" title="Modifier" data-id="${m.Id}">✏️</button>
+        <button class="icon-btn delete" title="Supprimer" data-id="${m.Id}">🗑️</button>
+      </td>`;
+    body.appendChild(tr);
+  });
+  body.querySelectorAll(".icon-btn.edit").forEach(btn => btn.addEventListener("click", () => startEdit(btn.dataset.id)));
+  body.querySelectorAll(".icon-btn.delete").forEach(btn => btn.addEventListener("click", () => deleteMovement(btn.dataset.id)));
+}
+
+function startEdit(id) {
+  const m = movements.find(x => x.Id === id);
+  if (!m) return;
+  editingId = id;
+  setType(m.Type);
+  document.getElementById("description").value = m.Description || "";
+  document.getElementById("categorie").value = m.Categorie || "Autre";
+  document.getElementById("montant").value = m.Montant;
+  document.getElementById("parent").value = m.Parent;
+  document.getElementById("date").value = formatDateInput(m.Date);
+  document.getElementById("submitBtn").textContent = "Enregistrer les modifications";
+  document.getElementById("editingBadge").classList.add("visible");
+  document.getElementById("cancelEditBtn").classList.add("visible");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetForm() {
+  editingId = null;
+  document.getElementById("montant").value = "";
+  document.getElementById("description").value = "";
+  document.getElementById("categorie").value = "Santé";
+  document.getElementById("parent").value = "A";
+  document.getElementById("date").valueAsDate = new Date();
+  setType("Depense");
+  document.getElementById("submitBtn").textContent = "Ajouter";
+  document.getElementById("editingBadge").classList.remove("visible");
+  document.getElementById("cancelEditBtn").classList.remove("visible");
+}
+
+async function deleteMovement(id) {
+  if (!confirm("Supprimer ce mouvement ?")) return;
+  setStatus("Suppression...");
+  try {
+    await callApi({ action: "delete", id });
+    if (editingId === id) resetForm();
+    setStatus("Supprimé ✓");
+    await loadAll();
+  } catch (err) {
+    setStatus("Erreur : " + err.message);
+  }
+}
+
+function renderSolde() {
+  let soldeA = 0;
+  movements.forEach(m => {
+    const montant = Number(m.Montant);
+    if (m.Type === "Depense") soldeA += (m.Parent === "A" ? 1 : -1) * (montant / 2);
+    else soldeA += (m.Parent === "A" ? 1 : -1) * montant;
+  });
+  const amountEl = document.getElementById("soldeAmount");
+  const labelEl = document.getElementById("soldeLabel");
+  const abs = Math.abs(soldeA).toFixed(2);
+  if (Math.abs(soldeA) < 0.01) {
+    amountEl.textContent = "0.00 €"; amountEl.style.color = "var(--muted)"; labelEl.textContent = "Comptes équilibrés";
+  } else if (soldeA > 0) {
+    amountEl.textContent = abs + " €"; amountEl.style.color = "var(--green)"; labelEl.textContent = "Solène doit à Jérôme";
+  } else {
+    amountEl.textContent = abs + " €"; amountEl.style.color = "var(--red)"; labelEl.textContent = "Jérôme doit à Solène";
+  }
+}
+
+document.getElementById("submitBtn").addEventListener("click", async () => {
+  const montant = parseFloat(document.getElementById("montant").value);
+  if (!montant || montant <= 0) { setStatus("Montant invalide"); return; }
+  const mouvement = {
+    date: document.getElementById("date").value,
+    type: currentType,
+    montant: montant,
+    parent: document.getElementById("parent").value,
+    description: currentType === "Depense" ? document.getElementById("description").value : "",
+    categorie: currentType === "Depense" ? document.getElementById("categorie").value : ""
+  };
+  document.getElementById("submitBtn").disabled = true;
+  setStatus(editingId ? "Enregistrement des modifications..." : "Enregistrement...");
+  try {
+    const payload = editingId ? { action: "update", id: editingId, mouvement } : { action: "add", mouvement };
+    await callApi(payload);
+    setStatus(editingId ? "Modifié ✓" : "Ajouté ✓");
+    resetForm();
+    await loadAll();
+  } catch (err) {
+    setStatus("Erreur : " + err.message);
+  } finally {
+    document.getElementById("submitBtn").disabled = false;
+  }
+});
+
+// ===================== PLANNING =====================
+
+document.getElementById("prevMonth").addEventListener("click", () => {
+  currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1);
+  renderCalendar();
+});
+document.getElementById("nextMonth").addEventListener("click", () => {
+  currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
+  renderCalendar();
+});
+
+function getDayInfo(date) {
+  const iso = toIso(date);
+  const exc = exceptions.find(e => iso >= e.DateDebut && iso <= e.DateFin);
+  if (exc) return { parent: exc.Parent, label: exc.Label };
+  return null; // aucune période enregistrée pour ce jour
+}
+
+function getIsoWeek(date) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+}
+
+function renderCalendar() {
+  const grid = document.getElementById("calendarGrid");
+  grid.innerHTML = "";
+  document.getElementById("monthLabel").textContent = currentMonth.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+
+  const dowHead = document.createElement("div");
+  dowHead.className = "cal-dow";
+  grid.appendChild(dowHead);
+  ["L", "M", "M", "J", "V", "S", "D"].forEach(l => {
+    const el = document.createElement("div");
+    el.className = "cal-dow";
+    el.textContent = l;
+    grid.appendChild(el);
+  });
+
+  const year = currentMonth.getFullYear();
+  const month = currentMonth.getMonth();
+  const firstDay = new Date(year, month, 1);
+  let startOffset = firstDay.getDay();
+  startOffset = startOffset === 0 ? 6 : startOffset - 1;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // Numéro de semaine pour la première ligne, basé sur le lundi de cette semaine
+  let weekMonday = new Date(year, month, 1 - startOffset);
+  const weekNumEl = document.createElement("div");
+  weekNumEl.className = "cal-weeknum";
+  weekNumEl.textContent = getIsoWeek(weekMonday);
+  grid.appendChild(weekNumEl);
+
+  for (let i = 0; i < startOffset; i++) {
+    const el = document.createElement("div");
+    el.className = "cal-cell empty";
+    grid.appendChild(el);
+  }
+
+  let dowCounter = startOffset;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(year, month, d);
+    const info = getDayInfo(date);
+    const cell = document.createElement("div");
+    cell.className = "cal-cell " + (info ? (info.parent === "A" ? "jerome" : "solene") : "unset");
+    if (info && info.label) cell.title = info.label;
+    cell.innerHTML = `<span>${d}</span>`;
+    grid.appendChild(cell);
+
+    dowCounter++;
+    // Fin de ligne (dimanche) et encore des jours à venir -> nouveau numéro de semaine
+    if (dowCounter % 7 === 0 && d < daysInMonth) {
+      const nextMonday = new Date(year, month, d + 1);
+      const wEl = document.createElement("div");
+      wEl.className = "cal-weeknum";
+      wEl.textContent = getIsoWeek(nextMonday);
+      grid.appendChild(wEl);
+    }
+  }
+}
+
+function renderExceptions() {
+  const body = document.getElementById("exceptionsBody");
+  body.innerHTML = "";
+  const sorted = [...exceptions].sort((a, b) => new Date(b.DateDebut) - new Date(a.DateDebut));
+  sorted.forEach(ex => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${formatDate(ex.DateDebut)}</td>
+      <td>${formatDate(ex.DateFin)}</td>
+      <td>${ex.Parent === "A" ? "Jérôme" : "Solène"}</td>
+      <td>${ex.Label || "-"}</td>
+      <td>${ex.Commentaire || "-"}</td>
+      <td class="actions">
+        <button class="icon-btn edit" title="Modifier" data-id="${ex.Id}">✏️</button>
+        <button class="icon-btn delete" title="Supprimer" data-id="${ex.Id}">🗑️</button>
+      </td>`;
+    body.appendChild(tr);
+  });
+  body.querySelectorAll(".icon-btn.edit").forEach(btn => btn.addEventListener("click", () => startEditException(btn.dataset.id)));
+  body.querySelectorAll(".icon-btn.delete").forEach(btn => btn.addEventListener("click", () => deleteException(btn.dataset.id)));
+}
+
+function startEditException(id) {
+  const ex = exceptions.find(x => x.Id === id);
+  if (!ex) return;
+  editingExceptionId = id;
+  document.getElementById("excStart").value = formatDateInput(ex.DateDebut);
+  document.getElementById("excEnd").value = formatDateInput(ex.DateFin);
+  document.getElementById("excParent").value = ex.Parent;
+  document.getElementById("excLabel").value = ex.Label || "";
+  document.getElementById("excComment").value = ex.Commentaire || "";
+  document.getElementById("excSubmitBtn").textContent = "Enregistrer les modifications";
+  document.getElementById("cancelExcEditBtn").classList.add("visible");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetExceptionForm() {
+  editingExceptionId = null;
+  document.getElementById("excStart").value = "";
+  document.getElementById("excEnd").value = "";
+  document.getElementById("excParent").value = "A";
+  document.getElementById("excLabel").value = "";
+  document.getElementById("excComment").value = "";
+  document.getElementById("excSubmitBtn").textContent = "Enregistrer la période";
+  document.getElementById("cancelExcEditBtn").classList.remove("visible");
+}
+
+document.getElementById("cancelExcEditBtn").addEventListener("click", resetExceptionForm);
+
+document.getElementById("excSubmitBtn").addEventListener("click", async () => {
+  const dateDebut = document.getElementById("excStart").value;
+  const dateFin = document.getElementById("excEnd").value;
+  if (!dateDebut || !dateFin) { setStatus("Merci de renseigner les deux dates"); return; }
+  if (dateFin < dateDebut) { setStatus("La date de fin doit être après la date de début"); return; }
+
+  const exception = {
+    dateDebut, dateFin,
+    parent: document.getElementById("excParent").value,
+    label: document.getElementById("excLabel").value,
+    commentaire: document.getElementById("excComment").value
+  };
+
+  document.getElementById("excSubmitBtn").disabled = true;
+  setStatus(editingExceptionId ? "Enregistrement..." : "Ajout...");
+  try {
+    const payload = editingExceptionId
+      ? { action: "updateException", id: editingExceptionId, exception }
+      : { action: "addException", exception };
+    await callApi(payload);
+    setStatus("Enregistré ✓");
+    resetExceptionForm();
+    await loadAll();
+  } catch (err) {
+    setStatus("Erreur : " + err.message);
+  } finally {
+    document.getElementById("excSubmitBtn").disabled = false;
+  }
+});
+
+async function deleteException(id) {
+  if (!confirm("Supprimer cette période ?")) return;
+  setStatus("Suppression...");
+  try {
+    await callApi({ action: "deleteException", id });
+    if (editingExceptionId === id) resetExceptionForm();
+    setStatus("Supprimé ✓");
+    await loadAll();
+  } catch (err) {
+    setStatus("Erreur : " + err.message);
+  }
+}
+
+// ---------- Utilitaires ----------
+function toIso(d) {
+  const date = new Date(d);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+function formatDate(d) {
+  const date = new Date(d);
+  if (isNaN(date)) return d;
+  return date.toLocaleDateString("fr-FR");
+}
+function formatDateInput(d) {
+  const date = new Date(d);
+  if (isNaN(date)) return "";
+  return toIso(date);
+}
+function setStatus(msg) { document.getElementById("status").textContent = msg; }
+
+loadAll();
+</script>
+
+</body>
+</html>
