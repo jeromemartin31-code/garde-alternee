@@ -135,6 +135,33 @@
   .dot.exception { background: none; box-shadow: inset 0 0 0 2px var(--text); }
 
   #settingsPanel { margin-top: 12px; }
+
+  /* Tâches */
+  .tache-item {
+    display: flex;
+    gap: 10px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .tache-item:last-child { border-bottom: none; }
+  .tache-check {
+    width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border);
+    flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    margin-top: 2px; background: var(--card);
+  }
+  .tache-check.checked { background: var(--primary); border-color: var(--primary); color: white; font-size: 0.8rem; }
+  .tache-body { flex: 1; min-width: 0; }
+  .tache-titre { font-weight: 600; }
+  .tache-item.done .tache-titre { text-decoration: line-through; color: var(--muted); font-weight: 400; }
+  .tache-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tache-badge {
+    font-size: 0.72rem; padding: 2px 7px; border-radius: 10px; background: var(--bg); color: var(--muted);
+  }
+  .tache-badge.echeance { font-weight: 600; }
+  .tache-badge.overdue { background: #fee2e2; color: var(--red); }
+  .tache-comment { font-size: 0.8rem; color: var(--muted); margin-top: 4px; font-style: italic; }
+  .tache-actions { display: flex; gap: 2px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -152,12 +179,21 @@
     <rect x="6.3" y="12" width="3" height="3" rx="0.6" fill="#2563eb"/>
     <rect x="10.5" y="12" width="3" height="3" rx="0.6" fill="#2563eb"/>
   </svg>
+  <svg id="iconTaches" class="hidden" width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 6.5l1.4 1.4L8 5.3" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11 6h9" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M4 12.5l1.4 1.4L8 11.3" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11 12h9" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M4 18.5l1.4 1.4L8 17.3" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11 18h9" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
   <h1>Garde alternée</h1>
 </div>
 
 <div class="tabs">
   <button class="tab-btn active" data-tab="depenses">Dépenses</button>
   <button class="tab-btn" data-tab="planning">Planning</button>
+  <button class="tab-btn" data-tab="taches">À faire</button>
 </div>
 
 <!-- ===================== ONGLET DÉPENSES ===================== -->
@@ -271,6 +307,71 @@
 
 </div>
 
+<!-- ===================== ONGLET À FAIRE ===================== -->
+<div id="tab-taches" class="hidden">
+
+  <div class="card">
+    <div class="form-header">
+      <h3 style="margin:0">Ajouter une tâche</h3>
+      <button type="button" class="cancel-edit" id="cancelTacheEditBtn">Annuler</button>
+    </div>
+    <label>Titre</label>
+    <input type="text" id="tacheTitre" placeholder="Ex : Renouveler ordonnance">
+
+    <div class="row2">
+      <div>
+        <label>Échéance</label>
+        <input type="date" id="tacheEcheance">
+      </div>
+      <div>
+        <label>Assigné à</label>
+        <select id="tacheAssigne">
+          <option value="A">Jérôme</option>
+          <option value="B">Solène</option>
+          <option value="AB">Les deux</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label>Catégorie</label>
+        <select id="tacheCategorie">
+          <option>Santé</option>
+          <option>Scolaire</option>
+          <option>Administratif</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div>
+        <label>Enfant</label>
+        <select id="tacheEnfant">
+          <option value="Raphael">Raphael</option>
+          <option value="Alice">Alice</option>
+          <option value="Deux">Les deux</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Commentaire</label>
+    <textarea id="tacheComment" rows="2" placeholder="Optionnel" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; font-size:1rem; font-family:inherit; resize:vertical;"></textarea>
+
+    <button class="submit" id="tacheSubmitBtn">Ajouter la tâche</button>
+  </div>
+
+  <div class="card">
+    <h3>À faire</h3>
+    <div id="tachesList"></div>
+    <p id="tachesEmpty" class="hidden" style="color:var(--muted); font-size:0.9rem; text-align:center; padding:12px 0;">Aucune tâche en cours 🎉</p>
+  </div>
+
+  <div class="card">
+    <button type="button" class="icon-btn" id="toggleTachesFaites" style="font-weight:600; color:var(--text);">▸ Tâches terminées (<span id="tachesFaitesCount">0</span>)</button>
+    <div id="tachesFaitesList" class="hidden" style="margin-top:10px;"></div>
+  </div>
+
+</div>
+
 
 <div id="status"></div>
 
@@ -281,6 +382,8 @@ const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyj1sPLvVK9odwbZIWaT
 let currentType = "Depense";
 let movements = [];
 let exceptions = [];
+let taches = [];
+let editingTacheId = null;
 let config = { semaineImpaireParent: "A" };
 let editingId = null;
 let editingExceptionId = null;
@@ -295,8 +398,10 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.classList.add("active");
     document.getElementById("tab-depenses").classList.toggle("hidden", btn.dataset.tab !== "depenses");
     document.getElementById("tab-planning").classList.toggle("hidden", btn.dataset.tab !== "planning");
+    document.getElementById("tab-taches").classList.toggle("hidden", btn.dataset.tab !== "taches");
     document.getElementById("iconEuro").classList.toggle("hidden", btn.dataset.tab !== "depenses");
     document.getElementById("iconCalendar").classList.toggle("hidden", btn.dataset.tab !== "planning");
+    document.getElementById("iconTaches").classList.toggle("hidden", btn.dataset.tab !== "taches");
   });
 });
 
@@ -309,12 +414,14 @@ async function loadAll() {
     if (!json.ok) throw new Error(json.error || "Erreur inconnue");
     movements = json.mouvements;
     exceptions = json.exceptions;
+    taches = json.taches || [];
     config = json.config;
 
     renderHistory();
     renderSolde();
     renderExceptions();
     renderCalendar();
+    renderTaches();
     setStatus("");
   } catch (err) {
     setStatus("Erreur de chargement : " + err.message);
@@ -624,6 +731,181 @@ async function deleteException(id) {
   try {
     await callApi({ action: "deleteException", id });
     if (editingExceptionId === id) resetExceptionForm();
+    setStatus("Supprimé ✓");
+    await loadAll();
+  } catch (err) {
+    setStatus("Erreur : " + err.message);
+  }
+}
+
+// ===================== TÂCHES (À FAIRE) =====================
+
+function nomParent(code) {
+  if (code === "A") return "Jérôme";
+  if (code === "B") return "Solène";
+  if (code === "AB") return "Les deux";
+  return code;
+}
+
+function nomEnfant(code) {
+  if (code === "Deux") return "Les deux";
+  return code;
+}
+
+function renderTaches() {
+  const enCours = taches.filter(t => !t.Fait);
+  const faites = taches.filter(t => t.Fait);
+
+  // Tri par échéance croissante, sans date à la fin
+  enCours.sort((a, b) => {
+    if (!a.Echeance && !b.Echeance) return 0;
+    if (!a.Echeance) return 1;
+    if (!b.Echeance) return -1;
+    return new Date(a.Echeance) - new Date(b.Echeance);
+  });
+  faites.sort((a, b) => {
+    if (!a.Echeance && !b.Echeance) return 0;
+    if (!a.Echeance) return 1;
+    if (!b.Echeance) return -1;
+    return new Date(a.Echeance) - new Date(b.Echeance);
+  });
+
+  const listEl = document.getElementById("tachesList");
+  const emptyEl = document.getElementById("tachesEmpty");
+  listEl.innerHTML = "";
+  emptyEl.classList.toggle("hidden", enCours.length > 0);
+  enCours.forEach(t => listEl.appendChild(renderTacheItem(t)));
+
+  const faitesListEl = document.getElementById("tachesFaitesList");
+  faitesListEl.innerHTML = "";
+  faites.forEach(t => faitesListEl.appendChild(renderTacheItem(t)));
+  document.getElementById("tachesFaitesCount").textContent = faites.length;
+}
+
+function renderTacheItem(t) {
+  const today = toIso(new Date());
+  const overdue = t.Echeance && !t.Fait && t.Echeance < today;
+
+  const item = document.createElement("div");
+  item.className = "tache-item" + (t.Fait ? " done" : "");
+
+  const check = document.createElement("div");
+  check.className = "tache-check" + (t.Fait ? " checked" : "");
+  check.innerHTML = t.Fait ? "✓" : "";
+  check.addEventListener("click", () => toggleTache(t.Id));
+  item.appendChild(check);
+
+  const body = document.createElement("div");
+  body.className = "tache-body";
+
+  let badges = "";
+  if (t.Echeance) badges += `<span class="tache-badge echeance${overdue ? " overdue" : ""}">${formatDate(t.Echeance)}</span>`;
+  if (t.AssigneA) badges += `<span class="tache-badge">${nomParent(t.AssigneA)}</span>`;
+  if (t.Enfant) badges += `<span class="tache-badge">${nomEnfant(t.Enfant)}</span>`;
+  if (t.Categorie) badges += `<span class="tache-badge">${t.Categorie}</span>`;
+
+  body.innerHTML = `
+    <div class="tache-titre">${t.Titre}</div>
+    <div class="tache-meta">${badges}</div>
+    ${t.Commentaire ? `<div class="tache-comment">${t.Commentaire}</div>` : ""}
+  `;
+  item.appendChild(body);
+
+  const actions = document.createElement("div");
+  actions.className = "tache-actions";
+  actions.innerHTML = `
+    <button class="icon-btn edit" title="Modifier">✏️</button>
+    <button class="icon-btn delete" title="Supprimer">🗑️</button>
+  `;
+  actions.querySelector(".edit").addEventListener("click", () => startEditTache(t.Id));
+  actions.querySelector(".delete").addEventListener("click", () => deleteTache(t.Id));
+  item.appendChild(actions);
+
+  return item;
+}
+
+document.getElementById("toggleTachesFaites").addEventListener("click", () => {
+  const list = document.getElementById("tachesFaitesList");
+  const btn = document.getElementById("toggleTachesFaites");
+  const willShow = list.classList.contains("hidden");
+  list.classList.toggle("hidden", !willShow);
+  btn.innerHTML = (willShow ? "▾" : "▸") + ` Tâches terminées (<span id="tachesFaitesCount">${taches.filter(t => t.Fait).length}</span>)`;
+});
+
+async function toggleTache(id) {
+  try {
+    await callApi({ action: "toggleTache", id });
+    await loadAll();
+  } catch (err) {
+    setStatus("Erreur : " + err.message);
+  }
+}
+
+function startEditTache(id) {
+  const t = taches.find(x => x.Id === id);
+  if (!t) return;
+  editingTacheId = id;
+  document.getElementById("tacheTitre").value = t.Titre || "";
+  document.getElementById("tacheEcheance").value = t.Echeance ? formatDateInput(t.Echeance) : "";
+  document.getElementById("tacheAssigne").value = t.AssigneA || "A";
+  document.getElementById("tacheCategorie").value = t.Categorie || "Santé";
+  document.getElementById("tacheEnfant").value = t.Enfant || "Raphael";
+  document.getElementById("tacheComment").value = t.Commentaire || "";
+  document.getElementById("tacheSubmitBtn").textContent = "Enregistrer les modifications";
+  document.getElementById("cancelTacheEditBtn").classList.add("visible");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetTacheForm() {
+  editingTacheId = null;
+  document.getElementById("tacheTitre").value = "";
+  document.getElementById("tacheEcheance").value = "";
+  document.getElementById("tacheAssigne").value = "A";
+  document.getElementById("tacheCategorie").value = "Santé";
+  document.getElementById("tacheEnfant").value = "Raphael";
+  document.getElementById("tacheComment").value = "";
+  document.getElementById("tacheSubmitBtn").textContent = "Ajouter la tâche";
+  document.getElementById("cancelTacheEditBtn").classList.remove("visible");
+}
+
+document.getElementById("cancelTacheEditBtn").addEventListener("click", resetTacheForm);
+
+document.getElementById("tacheSubmitBtn").addEventListener("click", async () => {
+  const titre = document.getElementById("tacheTitre").value.trim();
+  if (!titre) { setStatus("Merci de renseigner un titre"); return; }
+
+  const tache = {
+    titre,
+    echeance: document.getElementById("tacheEcheance").value,
+    assigneA: document.getElementById("tacheAssigne").value,
+    categorie: document.getElementById("tacheCategorie").value,
+    enfant: document.getElementById("tacheEnfant").value,
+    commentaire: document.getElementById("tacheComment").value
+  };
+
+  document.getElementById("tacheSubmitBtn").disabled = true;
+  setStatus(editingTacheId ? "Enregistrement..." : "Ajout...");
+  try {
+    const payload = editingTacheId
+      ? { action: "updateTache", id: editingTacheId, tache }
+      : { action: "addTache", tache };
+    await callApi(payload);
+    setStatus("Enregistré ✓");
+    resetTacheForm();
+    await loadAll();
+  } catch (err) {
+    setStatus("Erreur : " + err.message);
+  } finally {
+    document.getElementById("tacheSubmitBtn").disabled = false;
+  }
+});
+
+async function deleteTache(id) {
+  if (!confirm("Supprimer cette tâche ?")) return;
+  setStatus("Suppression...");
+  try {
+    await callApi({ action: "deleteTache", id });
+    if (editingTacheId === id) resetTacheForm();
     setStatus("Supprimé ✓");
     await loadAll();
   } catch (err) {
