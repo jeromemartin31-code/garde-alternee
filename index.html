@@ -64,13 +64,15 @@
   label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; }
   input, select {
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 1rem;
   }
   .row2 { display: flex; gap: 10px; }
-  .row2 > div { flex: 1; }
+  .row2 > div { flex: 1; min-width: 0; }
 
   .type-toggle { display: flex; gap: 8px; margin: 10px 0 4px; }
   .type-toggle button {
